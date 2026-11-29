@@ -1,0 +1,47 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f189328881-960.jpg",
+   "files": [
+    "photo-f189328881-500.jpg",
+    "photo-f189328881-960.jpg"
+   ],
+   "id": "f189328881",
+   "alt": "A beautiful, modern wooden house features large windows and fresh landscaping",
+   "by": "Shixart1985",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:A_beautiful,_modern_wooden_house_features_large_windows_and_fresh_landscaping.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f94379265-960.jpg",
+   "files": [
+    "photo-f94379265-500.jpg",
+    "photo-f94379265-960.jpg"
+   ],
+   "id": "f94379265",
+   "alt": "Timber frame house under construction, New Zealand",
+   "by": "L Maule",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Timber_frame_house_under_construction,_New_Zealand.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f189521339-960.jpg",
+   "files": [
+    "photo-f189521339-500.jpg",
+    "photo-f189521339-960.jpg"
+   ],
+   "id": "f189521339",
+   "alt": "Modern house exterior with red roof and landscaped garden under clear blue sky",
+   "by": "Shixart1985",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Modern_house_exterior_with_red_roof_and_landscaped_garden_under_clear_blue_sky.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
