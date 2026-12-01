@@ -103,3 +103,18 @@ body{background:#080808} .nav{background:#080808!important;border-bottom:1px sol
 @media(max-width:440px){.nav:not(.is-open) .nav__logo>span:last-child{display:none}.nav:not(.is-open) .nav__actions{gap:6px}}
 @media(max-width:360px){.nav:not(.is-open) .nav__actions{display:flex!important}.nav:not(.is-open) .nav__actions .btn--primary{font-size:11px;padding-inline:8px}}
 @media print{.legal-document{background:white;color:black}.document-bar,.document-bottom{display:none}.document-body{max-width:none;padding:0}.document-body section p,.document-date,.legal-requisites dt{color:#333}.legal-notice{color:#333;background:white;border-color:#777;break-inside:avoid}.document-body h2{break-after:avoid}.document-body section{break-inside:auto}.document-body{font-family:Arial,sans-serif}.document-body section p{font-size:12pt}.document-body h1{font-size:26pt}}
+
+/* Отдельные страницы разделов сохраняют общую навигацию и ритм сайта. */
+.nav__link[aria-current="page"]{color:#f46b21}
+.subpage-main{padding-top:var(--nav)}
+.subpage-intro{padding-block:90px 70px;border-bottom:1px solid #303030}
+.subpage-intro h1{font-size:clamp(48px,7vw,100px);font-weight:400;line-height:1.04;letter-spacing:-.05em;margin:0 0 22px}
+.subpage-intro>p:last-child{font-size:clamp(18px,2vw,24px);line-height:1.5;max-width:45ch;color:#bbb;margin:0}
+.subpage-main>.section{min-height:0;padding-block:90px}
+.contact-page h2{font-size:clamp(36px,4vw,58px);font-weight:400;line-height:1.1;margin:0 0 28px}
+.contact-page p:not(.eyebrow){font-size:18px;line-height:1.7;color:#aaa;max-width:45ch}
+.contact-page .btn{display:inline-flex;margin-top:24px}
+.contact-page__note{font-size:14px!important;margin-top:24px}
+@media(max-width:1023px){.subpage-intro{padding-block:68px 52px}.subpage-main>.section{padding-block:64px}}
+@media(max-width:639px){:root{--nav:108px}.nav__bar{display:grid;grid-template-columns:1fr auto;grid-template-rows:48px 45px;gap:0;align-content:center}.nav__logo{grid-column:1;grid-row:1}.nav:not(.is-open) .nav__actions{grid-column:2;grid-row:1;margin-left:0}.nav:not(.is-open) .nav__actions .nav-about{display:none}.nav__toggle{display:none!important}.nav__links,.nav:not(.is-open) .nav__links{display:flex!important;position:static!important;grid-column:1/-1;grid-row:2;overflow-x:auto;min-width:0;gap:16px;align-self:stretch;scrollbar-width:none}.nav__links::-webkit-scrollbar{display:none}.nav__item{flex:none}.nav__link{height:44px!important;padding:0!important;font-size:13px!important;white-space:nowrap}.subpage-intro{padding-block:52px 44px}.subpage-main>.section{padding-block:50px}.subpage-intro h1{font-size:48px}.contact-page p:not(.eyebrow){font-size:16px}}
+@media(min-width:640px) and (max-width:1023px){:root{--nav:112px}.nav__bar{display:grid;grid-template-columns:1fr auto;grid-template-rows:60px 48px;gap:0;align-content:center}.nav__logo{grid-column:1;grid-row:1}.nav:not(.is-open) .nav__actions{grid-column:2;grid-row:1;margin-left:0}.nav__toggle{display:none!important}.nav__links,.nav:not(.is-open) .nav__links{display:flex!important;position:static!important;grid-column:1/-1;grid-row:2;overflow-x:auto;min-width:0;gap:24px;align-self:stretch}.nav__item{flex:none}.nav__link{height:48px!important;padding:0!important;white-space:nowrap}}
