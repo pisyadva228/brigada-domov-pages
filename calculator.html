@@ -4607,12 +4607,22 @@ void main() {
       duration: { baseMonths: 1.3, areaDivisor: 85, displaySpread: 2 } // Примерная оценка сроков, не договорный график.
     };
 
+    const savedHouse = (() => { try { return JSON.parse(localStorage.getItem('brigada-house-v1') || 'null'); } catch { return null; } })();
     const state = {
       area: CONFIG.area.default, floors: "attic", material: "gas", roof: "metal",
       foundation: "strip", readiness: "warm", extras: new Set(),
       down: CONFIG.mortgage.defaultDown, years: CONFIG.mortgage.defaultYears,
       rate: CONFIG.mortgage.defaultRate
     };
+    if (savedHouse && typeof savedHouse === 'object') {
+      const groups = { floors: CONFIG.floors, material: CONFIG.materials, roof: CONFIG.roofs, foundation: CONFIG.foundations, readiness: CONFIG.readiness };
+      if (Number.isInteger(savedHouse.area) && savedHouse.area >= CONFIG.area.min && savedHouse.area <= CONFIG.area.max) state.area = savedHouse.area;
+      for (const [group, options] of Object.entries(groups)) if (Object.hasOwn(options, savedHouse[group])) state[group] = savedHouse[group];
+      if (Array.isArray(savedHouse.extras)) state.extras = new Set(savedHouse.extras.filter(key => Object.hasOwn(CONFIG.extras, key)));
+    }
+    function saveHouse() {
+      try { localStorage.setItem('brigada-house-v1', JSON.stringify({ area: state.area, floors: state.floors, material: state.material, roof: state.roof, foundation: state.foundation, readiness: state.readiness, extras: [...state.extras] })); } catch {}
+    }
     const $ = (selector) => document.querySelector(selector);
     const money = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
     const million = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -4644,6 +4654,9 @@ void main() {
         $(`#${group}-options`).innerHTML = Object.entries(config).map(([key, item]) => optionCard(group, key, item, state[group] === key)).join("");
       }
       $("#extras-options").innerHTML = Object.entries(CONFIG.extras).map(([key, item]) => extraCard(key, item)).join("");
+      $("#area-range").value = String(state.area);
+      $("#area-number").value = String(state.area);
+      $("#extras-options").querySelectorAll('input[name="extra"]').forEach(input => { input.checked = state.extras.has(input.value); });
       $("#breakdown").innerHTML = Object.entries(CONFIG.breakdownLabels).map(([key, label]) => `<li><div class="breakdown__row"><span>${label}</span><span id="part-${key}">0%</span></div><div class="breakdown__track"><div class="breakdown__fill" id="bar-${key}"></div></div></li>`).join("");
     }
     function markChange() {
@@ -4722,7 +4735,7 @@ void main() {
       }
       renderMortgage(result.total);
     }
-    function updateAll() { renderHouse(); renderResult(calculate()); }
+    function updateAll() { saveHouse(); renderHouse(); renderResult(calculate()); }
     function openForm(intent) {
       formIntent = intent;
       $("#lead-title").textContent = intent === "pdf" ? "Получить подробную смету" : "Обсудить дом с инженером";

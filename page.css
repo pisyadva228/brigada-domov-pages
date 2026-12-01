@@ -118,3 +118,46 @@ body{background:#080808} .nav{background:#080808!important;border-bottom:1px sol
 @media(max-width:1023px){.subpage-intro{padding-block:68px 52px}.subpage-main>.section{padding-block:64px}}
 @media(max-width:639px){:root{--nav:108px}.nav__bar{display:grid;grid-template-columns:1fr auto;grid-template-rows:48px 45px;gap:0;align-content:center}.nav__logo{grid-column:1;grid-row:1}.nav:not(.is-open) .nav__actions{grid-column:2;grid-row:1;margin-left:0}.nav:not(.is-open) .nav__actions .nav-about{display:none}.nav__toggle{display:none!important}.nav__links,.nav:not(.is-open) .nav__links{display:flex!important;position:static!important;grid-column:1/-1;grid-row:2;overflow-x:auto;min-width:0;gap:16px;align-self:stretch;scrollbar-width:none}.nav__links::-webkit-scrollbar{display:none}.nav__item{flex:none}.nav__link{height:44px!important;padding:0!important;font-size:13px!important;white-space:nowrap}.subpage-intro{padding-block:52px 44px}.subpage-main>.section{padding-block:50px}.subpage-intro h1{font-size:48px}.contact-page p:not(.eyebrow){font-size:16px}}
 @media(min-width:640px) and (max-width:1023px){:root{--nav:112px}.nav__bar{display:grid;grid-template-columns:1fr auto;grid-template-rows:60px 48px;gap:0;align-content:center}.nav__logo{grid-column:1;grid-row:1}.nav:not(.is-open) .nav__actions{grid-column:2;grid-row:1;margin-left:0}.nav__toggle{display:none!important}.nav__links,.nav:not(.is-open) .nav__links{display:flex!important;position:static!important;grid-column:1/-1;grid-row:2;overflow-x:auto;min-width:0;gap:24px;align-self:stretch}.nav__item{flex:none}.nav__link{height:48px!important;padding:0!important;white-space:nowrap}}
+
+/* Заявка: параметры дома и контакты находятся в одной форме. */
+.lead-section[hidden],.lead-field[hidden]{display:none!important}
+.lead-section{scroll-margin-top:var(--nav);border-top:1px solid #303030;background:#101010}
+.lead-section__head{max-width:62ch;margin-bottom:48px}
+.lead-section__head h2{font-size:clamp(36px,4.5vw,64px);line-height:1.08;letter-spacing:-.04em;font-weight:400;margin:0 0 18px}
+.lead-section__head p:last-child{font-size:18px;color:#aaa;line-height:1.6}
+#house-request{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,.8fr);gap:clamp(32px,5vw,80px);align-items:start}
+.lead-form__house,.lead-form__contact{min-width:0}
+.lead-form__contact{border:1px solid #353535;padding:clamp(22px,3vw,38px);background:#171717}
+.lead-form__contact h3{font-size:27px;font-weight:400;margin:0 0 28px}
+.lead-choice{border:0;border-top:1px solid #393939;padding:24px 0;margin:0}
+.lead-choice legend{float:left;width:100%;font-size:18px;font-weight:500;margin-bottom:16px}
+.lead-choice__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;clear:both}
+.lead-choice__card{position:relative;cursor:pointer;min-height:58px;display:flex;align-items:center;padding:12px 15px;border:1px solid #454545;color:#e3e1dc;background:#1a1a1a;transition:border-color .2s,background .2s,transform .2s}
+.lead-choice__card:hover{transform:translateY(-2px);border-color:#f46b21}
+.lead-choice__card:has(input:checked){border-color:#f46b21;background:#2c1a11;color:#fff}
+.lead-choice__card:has(input:focus-visible){outline:2px solid #f46b21;outline-offset:3px}
+.lead-choice__card input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.lead-choice__card span{font-size:15px;line-height:1.35;pointer-events:none}
+.lead-field{display:flex;flex-direction:column;gap:9px;font-size:15px;color:#e3e1dc;margin-bottom:20px}
+.lead-field input,.lead-field select{width:100%;min-height:50px;padding:12px 14px;border:1px solid #555;background:#0e0e0e;color:#fff;border-radius:3px;font:inherit}
+.lead-field input:focus,.lead-field select:focus{outline:2px solid #f46b21;outline-offset:2px}
+.lead-field--area{padding-bottom:32px;font-size:18px;font-weight:500}
+.lead-field--area span{max-width:130px}
+.lead-field--area input[type=range]{appearance:none;min-height:10px;height:10px;padding:0;border:0;border-radius:20px;background:#3b3b3b;accent-color:#f46b21}
+.lead-contact-grid{display:grid;grid-template-columns:1fr;gap:0}
+.lead-estimate{border-top:1px solid #f46b21;padding:25px 0 10px;display:flex;flex-direction:column;gap:8px}
+.lead-estimate span{font-size:14px;color:#aaa}
+.lead-estimate strong{font-size:clamp(24px,3vw,36px);font-weight:500;line-height:1.2;color:#fff}
+.lead-estimate small{font-size:13px;line-height:1.5;color:#aaa}
+.lead-consent{display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.55;color:#bbb;margin:16px 0 24px;cursor:pointer}
+.lead-consent input{accent-color:#f46b21;width:20px;height:20px;flex:none;margin-top:1px}
+.lead-consent a{color:#f46b21}
+.lead-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#request-submit{width:100%}#request-submit:disabled{opacity:.6;cursor:wait}
+#request-status{font-size:15px;line-height:1.5;min-height:24px;margin:16px 0 0;color:#ddd}
+@media(max-width:1023px){#house-request{grid-template-columns:1fr;gap:40px}.lead-section__head{margin-bottom:32px}}
+@media(max-width:639px){.lead-choice__grid{grid-template-columns:1fr 1fr}.lead-choice__card{padding:10px;min-height:54px}.lead-choice__card span{font-size:14px}.lead-form__contact{padding:20px}.lead-section__head h2{font-size:36px}}
+#house-request{display:block;max-width:900px}
+.lead-form__contact{margin-top:64px}
+.lead-contact-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+@media(max-width:639px){.lead-contact-grid{grid-template-columns:1fr}.lead-form__contact{margin-top:44px}}
