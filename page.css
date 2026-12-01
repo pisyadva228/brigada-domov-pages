@@ -161,3 +161,7 @@ body{background:#080808} .nav{background:#080808!important;border-bottom:1px sol
 .lead-form__contact{margin-top:64px}
 .lead-contact-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
 @media(max-width:639px){.lead-contact-grid{grid-template-columns:1fr}.lead-form__contact{margin-top:44px}}
+
+/* Длинная форма должна увеличивать высоту страницы, иначе подвал накладывается на поля. */
+main.subpage-main > section.lead-section{height:auto;min-height:0;overflow:visible}
+main.subpage-main > section.lead-section > .wrap{height:auto}
